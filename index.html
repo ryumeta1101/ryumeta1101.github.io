@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="en" href="https://ryumeta1101.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ryumeta1101.github.io/">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
       <li><a href="#news">ニュース</a></li>
       <li><a href="#research">研究</a></li>
       <li><a href="#publications">業績</a></li>
-      <li><a href="#about">経歴</a></li>
+      <li><a href="#about">学歴</a></li>
       <li><a href="#certifications">資格</a></li>
     </ul>
     <a class="lang-btn" href="en/index.html" hreflang="en" lang="en">English</a>
@@ -43,7 +44,7 @@
   <!-- ===== プロフィール ===== -->
   <section class="hero">
     <!-- assets/images/profile.jpg を置くと写真が表示される（無いときは "RU" を表示） -->
-    <div class="avatar">RU<img src="assets/images/profile.jpg" alt="海野 竜輝" onerror="this.remove()"></div>
+    <div class="avatar" aria-hidden="true">RU<img src="assets/images/profile.jpg" alt="海野 竜輝" onerror="this.remove()"></div>
     <div>
       <h1>海野 竜輝</h1>
       <p class="sub-name">Ryuki Unno</p>
@@ -84,7 +85,7 @@
     <ul class="news">
       <li>
         <time datetime="2026-11">2026.11</time>
-        <span><strong>ICAIF '26</strong>（イタリア・ミラノ, 11/16–17）でポスター発表を行います。</span>
+        <span><strong>ICAIF '26</strong>（イタリア・ミラノ、11/16–17）でポスター発表しました。</span>
       </li>
       <li>
         <time datetime="2026-10">2026.10</time>
@@ -92,7 +93,7 @@
       </li>
       <li>
         <time datetime="2026-10">2026.10</time>
-        <span><strong>IEEE GCCE 2026</strong>（神戸, 10/28）で口頭発表しました。</span>
+        <span><strong>IEEE GCCE 2026</strong>（神戸、10/28）で口頭発表しました。</span>
       </li>
       <li>
         <time datetime="2026-10">2026.10</time>
@@ -137,8 +138,7 @@
         <span class="venue">ACM International Conference on AI in Finance (ICAIF '26), Milan, Italy, Nov. 2026.<span class="rate">（採択率 約22%、現地発表許可率 16%未満）</span><span class="badge">ポスター発表</span></span>
         <div class="pub-links">
           <button class="pub-btn bib-toggle" type="button" aria-expanded="false" aria-controls="bib-icaif">BibTeX</button>
-          <!-- DOI は ACM の登録後（ICAIF 会期後）に有効になる。doi.org で開けるのを確かめてから戻す
-          <a class="pub-btn" href="https://doi.org/10.1145/3858063.3858783" target="_blank" rel="noopener">DOI</a> -->
+          <a class="pub-btn" href="https://doi.org/10.1145/3858063.3858783" target="_blank" rel="noopener">DOI</a>
           <a class="pub-btn" href="https://arxiv.org/abs/2611.05952" target="_blank" rel="noopener">arXiv</a>
         </div>
         <div class="bib-box" id="bib-icaif" hidden>
@@ -149,6 +149,7 @@
   booktitle     = {Proceedings of the 7th ACM International Conference on AI in Finance},
   series        = {ICAIF '26},
   year          = {2026},
+  pages         = {1427--1435},
   address       = {Milan, Italy},
   publisher     = {ACM},
   doi           = {10.1145/3858063.3858783},

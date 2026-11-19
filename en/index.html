@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="en" href="https://ryumeta1101.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ryumeta1101.github.io/">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
       <li><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">Education</a></li>
       <li><a href="#certifications">Certifications</a></li>
     </ul>
     <a class="lang-btn" href="../index.html" hreflang="ja" lang="ja">日本語</a>
@@ -43,7 +44,7 @@
   <!-- ===== Profile ===== -->
   <section class="hero">
     <!-- ../assets/images/profile.jpg を置くと写真が表示される（無いときは "RU" を表示） -->
-    <div class="avatar">RU<img src="../assets/images/profile.jpg" alt="Ryuki Unno" onerror="this.remove()"></div>
+    <div class="avatar" aria-hidden="true">RU<img src="../assets/images/profile.jpg" alt="Ryuki Unno" onerror="this.remove()"></div>
     <div>
       <h1>Ryuki Unno</h1>
       <p class="sub-name" lang="ja">海野 竜輝</p>
@@ -91,7 +92,7 @@
     <ul class="news">
       <li>
         <time datetime="2026-11">2026.11</time>
-        <span>Presenting a poster at <strong>ICAIF '26</strong> in Milan, Italy (Nov 16–17).</span>
+        <span>Presented a poster at <strong>ICAIF '26</strong> in Milan, Italy (Nov 16–17).</span>
       </li>
       <li>
         <time datetime="2026-10">2026.10</time>
@@ -147,8 +148,7 @@
         <span class="venue">ACM International Conference on AI in Finance (ICAIF '26), Milan, Italy, Nov. 2026.<span class="rate"> (Acceptance rate: ~22%; in-person presentation rate: under 16%)</span><span class="badge">Poster</span></span>
         <div class="pub-links">
           <button class="pub-btn bib-toggle" type="button" aria-expanded="false" aria-controls="bib-icaif">BibTeX</button>
-          <!-- DOI は ACM の登録後（ICAIF 会期後）に有効になる。doi.org で開けるのを確かめてから戻す
-          <a class="pub-btn" href="https://doi.org/10.1145/3858063.3858783" target="_blank" rel="noopener">DOI</a> -->
+          <a class="pub-btn" href="https://doi.org/10.1145/3858063.3858783" target="_blank" rel="noopener">DOI</a>
           <a class="pub-btn" href="https://arxiv.org/abs/2611.05952" target="_blank" rel="noopener">arXiv</a>
         </div>
         <div class="bib-box" id="bib-icaif" hidden>
@@ -159,6 +159,7 @@
   booktitle     = {Proceedings of the 7th ACM International Conference on AI in Finance},
   series        = {ICAIF '26},
   year          = {2026},
+  pages         = {1427--1435},
   address       = {Milan, Italy},
   publisher     = {ACM},
   doi           = {10.1145/3858063.3858783},

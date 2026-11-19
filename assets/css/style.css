@@ -84,9 +84,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
    ========================================================= */
 .site-header {
   position: sticky; top: 0; z-index: 10;
+  background: var(--bg); /* color-mix 非対応のブラウザ（iOS 16.1 以前など）用。透明になって本文と重なるのを防ぐ */
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: saturate(1.6) blur(12px);
   -webkit-backdrop-filter: saturate(1.6) blur(12px);
+  border-bottom: 1px solid var(--line);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
 }
 .nav {
@@ -139,7 +141,7 @@ h3 { font-size: 15px; color: var(--muted); margin: 28px 0 10px; font-weight: 600
   display: grid; place-items: center; font-size: 46px; font-weight: 700;
 }
 .avatar img {
-  position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px);
+  position: absolute; top: 4px; left: 4px; width: calc(100% - 8px); height: calc(100% - 8px);
   border-radius: 50%; border: 3px solid var(--surface); object-fit: cover;
   background: var(--surface);
 }
