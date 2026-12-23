@@ -317,23 +317,17 @@ h3 { font-size: 15px; color: var(--muted); margin: 28px 0 10px; font-weight: 600
    スペシャルテーマの飾り（星・オーロラ・流れ星）
    本文の後ろ（z-index: -1）に固定して置く。動かすのは transform と opacity だけにして負荷を抑える
    ========================================================= */
-:root[data-theme="special"] body::before,
 :root[data-theme="special"] body::after,
 :root[data-theme="special"]::before { content: ""; position: fixed; z-index: -1; pointer-events: none; }
-/* 星 */
-:root[data-theme="special"] body::before {
-  top: 0; right: 0; bottom: 0; left: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent),
-    radial-gradient(1px 1px at 130px 190px, #cdd8ff, transparent),
-    radial-gradient(1px 1px at 210px 40px, #e4d8ff, transparent),
-    radial-gradient(2px 2px at 290px 250px, #bccbff, transparent),
-    radial-gradient(1px 1px at 330px 120px, #fff, transparent),
-    radial-gradient(1px 1px at 80px 310px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 190px 350px, #dcc9ff, transparent);
-  background-size: 370px 390px;
-  animation: twinkle 6s ease-in-out infinite alternate;
+/* 星: 位置は main.js がランダムに決める。3層が別々の周期で明滅し、消えるたびに位置が変わる */
+.stars { display: none; }
+:root[data-theme="special"] .stars {
+  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none;
+  opacity: .8; /* 動きを減らす設定のときの明るさ */
+  animation: twinkle 9s ease-in-out -3s infinite;
 }
+:root[data-theme="special"] .stars-2 { animation-duration: 12s; animation-delay: -7s; }
+:root[data-theme="special"] .stars-3 { animation-duration: 15s; animation-delay: -5s; }
 /* オーロラ */
 :root[data-theme="special"] body::after {
   top: -20%; right: -20%; bottom: -20%; left: -20%;
@@ -343,13 +337,13 @@ h3 { font-size: 15px; color: var(--muted); margin: 28px 0 10px; font-weight: 600
     radial-gradient(50% 30% at 55% 84%, rgba(84, 72, 235, .26), transparent 70%);
   animation: aurora 24s ease-in-out infinite alternate;
 }
-/* 流れ星（12秒に1回） */
+/* 流れ星（12秒に1回。出る位置は main.js が毎回ランダムに変える） */
 :root[data-theme="special"]::before {
-  top: 12%; left: 72%; width: 130px; height: 2px; border-radius: 2px; opacity: 0;
+  top: var(--meteor-y, 12%); left: var(--meteor-x, 72%); width: 130px; height: 2px; border-radius: 2px; opacity: 0;
   background: linear-gradient(90deg, #fff, rgba(143, 176, 255, .6), transparent);
   animation: shooting-star 12s linear 2s infinite;
 }
-@keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
+@keyframes twinkle { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
 @keyframes aurora { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.12); } }
 @keyframes shooting-star {
   0% { opacity: 0; transform: rotate(-28deg) translateX(0); }

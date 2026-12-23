@@ -147,3 +147,40 @@ document.querySelectorAll(".copy-btn").forEach(function (btn) {
   render();
   btn.hidden = false;
 })();
+
+// スペシャルテーマの星空: 星と流れ星の位置をランダムに決める（見た目と動きは style.css）
+(function () {
+  var colors = ["#fff", "#fff", "#cdd8ff", "#bccbff", "#e4d8ff", "#dcc9ff"];
+  var rand = function (min, max) { return min + Math.random() * (max - min); };
+
+  // 1層分の星を置き直す。数は画面の広さに合わせる
+  var scatter = function (layer) {
+    var count = Math.min(60, Math.max(8, Math.round(window.innerWidth * window.innerHeight / 40000)));
+    var stars = [];
+    for (var i = 0; i < count; i++) {
+      var size = rand(2, 4).toFixed(1) + "px";
+      stars.push("radial-gradient(closest-side, " + colors[Math.floor(rand(0, colors.length))] + " 30%, transparent) "
+        + rand(0, 100).toFixed(2) + "% " + rand(0, 100).toFixed(2) + "% / " + size + " " + size + " no-repeat");
+    }
+    layer.style.background = stars.join(", ");
+  };
+  for (var n = 1; n <= 3; n++) {
+    var layer = document.createElement("div");
+    layer.className = "stars stars-" + n;
+    layer.setAttribute("aria-hidden", "true");
+    scatter(layer);
+    // 明滅が一巡して見えなくなった瞬間に、位置を変える
+    layer.addEventListener("animationiteration", function (e) { scatter(e.currentTarget); });
+    document.body.appendChild(layer);
+  }
+
+  var root = document.documentElement;
+  var moveMeteor = function () {
+    root.style.setProperty("--meteor-x", rand(35, 105).toFixed(1) + "%");
+    root.style.setProperty("--meteor-y", rand(3, 50).toFixed(1) + "%");
+  };
+  moveMeteor();
+  root.addEventListener("animationiteration", function (e) {
+    if (e.animationName === "shooting-star") moveMeteor();
+  });
+})();
