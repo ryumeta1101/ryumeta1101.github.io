@@ -21,6 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 前回選んだテーマを、画面が表示される前に反映する（一瞬だけ別の色が見えるのを防ぐ） -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark" || t === "special") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -36,6 +43,11 @@
       <li><a href="#about">学歴</a></li>
       <li><a href="#certifications">資格</a></li>
     </ul>
+    <button class="theme-btn" type="button" hidden>
+      <svg class="i-light" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-dark" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      <svg class="i-special" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l1.9 5.1L17 11l-5.1 1.9L10 18l-1.9-5.1L3 11l5.1-1.9zM18.5 2.5v5M16 5h5M18.5 16.5v5M16 19h5"/></svg>
+    </button>
     <a class="lang-btn" href="en/index.html" hreflang="en" lang="en">English</a>
   </nav>
 </header>

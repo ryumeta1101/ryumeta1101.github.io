@@ -1,5 +1,5 @@
 /* =========================================================
-   色（ライト / ダーク）
+   色（ライト / ダーク / スペシャル）
    本文の文字色は背景とのコントラストを十分にとる（muted も 7:1 前後）
    ========================================================= */
 :root {
@@ -54,6 +54,29 @@
   --glow-1: rgba(133, 168, 255, .10);
   --glow-2: rgba(183, 148, 255, .07);
 }
+
+/* スペシャル: 星空とオーロラ。色はサイト共通の青・紫の系統だけを使う */
+:root[data-theme="special"] {
+  --bg: #090a22;
+  --surface: #13143a;
+  --text: #eef0ff;
+  --muted: #b4b9e2;
+  --line: #2d3068;
+  --accent: #8fb0ff;
+  --accent-2: #c39bff;
+  --accent-soft: #1f2558;
+  --badge: #d8c6ff;
+  --badge-soft: #2f2162;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(96, 88, 255, .10);
+  --shadow-hover: 0 8px 32px rgba(124, 108, 255, .30);
+  --glow-1: transparent;
+  --glow-2: transparent;
+}
+
+/* スクロールバーなど、ブラウザが描く部品の明暗も合わせる */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"], :root[data-theme="special"] { color-scheme: dark; }
 
 /* =========================================================
    基本
@@ -112,6 +135,19 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: border-color .15s, color .15s;
 }
 .lang-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.theme-btn {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  border-radius: 50%; box-shadow: var(--shadow);
+  transition: border-color .15s, color .15s;
+}
+.theme-btn[hidden] { display: none; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.theme-btn svg { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn[data-mode="light"] .i-light,
+.theme-btn[data-mode="dark"] .i-dark,
+.theme-btn[data-mode="special"] .i-special { display: block; }
 
 /* =========================================================
    レイアウト・見出し
@@ -278,6 +314,66 @@ h3 { font-size: 15px; color: var(--muted); margin: 28px 0 10px; font-weight: 600
 }
 
 /* =========================================================
+   スペシャルテーマの飾り（星・オーロラ・流れ星）
+   本文の後ろ（z-index: -1）に固定して置く。動かすのは transform と opacity だけにして負荷を抑える
+   ========================================================= */
+:root[data-theme="special"] body::before,
+:root[data-theme="special"] body::after,
+:root[data-theme="special"]::before { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+/* 星 */
+:root[data-theme="special"] body::before {
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 190px, #cdd8ff, transparent),
+    radial-gradient(1px 1px at 210px 40px, #e4d8ff, transparent),
+    radial-gradient(2px 2px at 290px 250px, #bccbff, transparent),
+    radial-gradient(1px 1px at 330px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 80px 310px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 190px 350px, #dcc9ff, transparent);
+  background-size: 370px 390px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+/* オーロラ */
+:root[data-theme="special"] body::after {
+  top: -20%; right: -20%; bottom: -20%; left: -20%;
+  background:
+    radial-gradient(45% 32% at 28% 24%, rgba(74, 112, 255, .34), transparent 70%),
+    radial-gradient(42% 34% at 74% 30%, rgba(160, 84, 255, .30), transparent 70%),
+    radial-gradient(50% 30% at 55% 84%, rgba(84, 72, 235, .26), transparent 70%);
+  animation: aurora 24s ease-in-out infinite alternate;
+}
+/* 流れ星（12秒に1回） */
+:root[data-theme="special"]::before {
+  top: 12%; left: 72%; width: 130px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, #fff, rgba(143, 176, 255, .6), transparent);
+  animation: shooting-star 12s linear 2s infinite;
+}
+@keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
+@keyframes aurora { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.12); } }
+@keyframes shooting-star {
+  0% { opacity: 0; transform: rotate(-28deg) translateX(0); }
+  1% { opacity: 1; }
+  7%, 100% { opacity: 0; transform: rotate(-28deg) translateX(-620px); }
+}
+/* 名前をグラデーションに、カードの枠線を青から紫に */
+:root[data-theme="special"] .hero h1 {
+  display: inline-block; /* グラデーションの幅を文字の幅に合わせる */
+  background: linear-gradient(90deg, #9dbbff, #d3b0ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme="special"] .avatar { box-shadow: 0 0 36px rgba(143, 140, 255, .55); }
+:root[data-theme="special"] .card,
+:root[data-theme="special"] .pubs li,
+:root[data-theme="special"] .certs {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, rgba(143, 176, 255, .6), rgba(195, 155, 255, .15) 45%, rgba(195, 155, 255, .6)) border-box;
+}
+
+/* =========================================================
    フッター
    ========================================================= */
 footer {
@@ -286,13 +382,13 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-/* 661〜760px: 英語版のメニュー（Publications など長い語）が収まるよう詰める */
-@media (min-width: 661px) and (max-width: 760px) {
+/* 701〜800px: 英語版のメニュー（Publications など長い語）が収まるよう詰める */
+@media (min-width: 701px) and (max-width: 800px) {
   .nav { gap: 8px; }
   .nav ul a { padding: 4px 6px; font-size: 13px; }
 }
-/* 660px 以下: 詰めても収まらないので、メニューを隠す */
-@media (max-width: 660px) {
+/* 700px 以下: 詰めても収まらないので、メニューを隠す */
+@media (max-width: 700px) {
   .nav ul { display: none; }
 }
 
@@ -317,7 +413,7 @@ footer {
 /* 動きを減らす設定のときはアニメーションを止める */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   .card:hover, .links a:hover { transform: none; }
 }
 

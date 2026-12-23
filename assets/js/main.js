@@ -100,3 +100,50 @@ document.querySelectorAll(".copy-btn").forEach(function (btn) {
   var hero = document.querySelector(".hero");
   if (hero) observer.observe(hero);
 })();
+
+// テーマの切り替え: ライト → ダーク → スペシャル → ライト …
+// 選ぶまでは端末の設定（ライト / ダーク）に合わせ、選んだ後はその選択をブラウザに保存する
+(function () {
+  var btn = document.querySelector(".theme-btn");
+  if (!btn) return;
+  var modes = ["light", "dark", "special"];
+  var names = document.documentElement.lang === "ja"
+    ? { light: "ライト", dark: "ダーク", special: "スペシャル" }
+    : { light: "Light", dark: "Dark", special: "Special" };
+  var root = document.documentElement;
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+
+  var load = function () {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  };
+  var current = function () {
+    return root.getAttribute("data-theme") || (system.matches ? "dark" : "light");
+  };
+  var next = function () { return modes[(modes.indexOf(current()) + 1) % modes.length]; };
+  var render = function () {
+    btn.setAttribute("data-mode", current());
+    var label = root.lang === "ja"
+      ? "テーマ: " + names[current()] + "（押すと" + names[next()] + "に変更）"
+      : "Theme: " + names[current()] + " (switch to " + names[next()] + ")";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  };
+  // 保存されている選択に合わせる（別のタブや、日本語版 / 英語版で変えたとき用）
+  var sync = function () {
+    var saved = load();
+    if (modes.indexOf(saved) >= 0) root.setAttribute("data-theme", saved);
+    render();
+  };
+
+  btn.addEventListener("click", function () {
+    var mode = next();
+    root.setAttribute("data-theme", mode);
+    try { localStorage.setItem("theme", mode); } catch (e) {}
+    render();
+  });
+  if (system.addEventListener) system.addEventListener("change", render);
+  window.addEventListener("storage", sync);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) sync(); }); // 「戻る」で復元されたとき
+  render();
+  btn.hidden = false;
+})();
