@@ -286,17 +286,20 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-/* 601〜720px: 英語版のメニュー（Publications など長い語）が収まるよう詰める */
-@media (min-width: 601px) and (max-width: 720px) {
+/* 661〜760px: 英語版のメニュー（Publications など長い語）が収まるよう詰める */
+@media (min-width: 661px) and (max-width: 760px) {
   .nav { gap: 8px; }
   .nav ul a { padding: 4px 6px; font-size: 13px; }
+}
+/* 660px 以下: 詰めても収まらないので、メニューを隠す */
+@media (max-width: 660px) {
+  .nav ul { display: none; }
 }
 
 /* =========================================================
    スマホ
    ========================================================= */
 @media (max-width: 600px) {
-  .nav ul { display: none; }
   section { padding-top: 44px; }
   .hero { flex-direction: column; text-align: center; gap: 18px; padding-top: 40px; }
   .links { justify-content: center; }
